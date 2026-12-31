@@ -1,7 +1,7 @@
-<！doctype html>
-<超文本标记语言 朗="zh-CN">
-<头>
-  <元 字符集="UTF-8" />
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="format-detection" content="telephone=no" />
   <title>2027 爱心跨年倒计时</title>
@@ -230,7 +230,8 @@
     <source id="musicSource" src="TakeMeHand.mp3" type="audio/mpeg">
   </audio>
 
-  <script>    const canvas = document.getElementById('stage');
+  <script>
+    const canvas = document.getElementById('stage');
     const ctx = canvas.getContext('2d');
     const statusText = document.getElementById('statusText');
     const finalPanel = document.getElementById('finalPanel');
@@ -375,19 +376,19 @@
       ctx.shadowColor = '#ff4fa3';
       ctx.shadowBlur = isLowPower ? 10 : 18;
       ctx.textAlign = 'center';
-      CTX.textBaseline = 'middle';
-      CTX.font = `900 ${数学.min(宽度 * 0.34, 190)}px Arial, sans-serif`;
-      CTX.fillStyle = '#fff8fc';
-      CTX.fillText(线(number), cx, cy + 8);
+      ctx.textBaseline = 'middle';
+      ctx.font = `900 ${Math.min(width * 0.34, 190)}px Arial, sans-serif`;
+      ctx.fillStyle = '#fff8fc';
+      ctx.fillText(String(number), cx, cy + 8);
 
-      CTX.shadowBlur = 0;
-      CTX.font = '700 15px "PingFang SC", sans-serif';
-      CTX.fillStyle = 'rgba(255, 218, 235, 0.86)';
-      CTX.fillText('距离 2027 还有', cx, cy + 数学.min(宽度, 高度) * 0.22);
-      CTX.还原();
+      ctx.shadowBlur = 0;
+      ctx.font = '700 15px "PingFang SC", sans-serif';
+      ctx.fillStyle = 'rgba(255, 218, 235, 0.86)';
+      ctx.fillText('距离 2027 还有', cx, cy + Math.min(width, height) * 0.22);
+      ctx.restore();
     }
 
-    Const fireworkPalettes = [
+    const fireworkPalettes = [
       ['#fff7c2', '#ffd166', '#ff7a59'],
       ['#ffe3f1', '#ff6fae', '#ff3d8b'],
       ['#e8fbff', '#7dd3fc', '#6366f1'],
@@ -395,262 +396,261 @@
       ['#eaffd0', '#86efac', '#fde047']
     ];
 
-    功能 launchRocket(targetX, targetY) {
-      Const startX = targetX ?? 宽度 * (0.12 + 数学.随机() * 0.76);
-      Const endx = targetX ?? startX + (数学.随机() - 0.5) * 宽度 * 0.16;
-      Const 恩迪 = targetY ?? 高度 * (0.12 + 数学.随机() * 0.28);
-      Const distance = 高度 - 恩迪;
-      Const duration = 52 + 数学.随机() * 18;
-      火箭.推({
+    function launchRocket(targetX, targetY) {
+      const startX = targetX ?? width * (0.12 + Math.random() * 0.76);
+      const endX = targetX ?? startX + (Math.random() - 0.5) * width * 0.16;
+      const endY = targetY ?? height * (0.12 + Math.random() * 0.28);
+      const distance = height - endY;
+      const duration = 52 + Math.random() * 18;
+      rockets.push({
         x: startX,
-        y: 高度 + 12,
+        y: height + 12,
         startX,
-        endx,
-        恩迪,
+        endX,
+        endY,
         progress: 0,
-        时长,
-        追踪: [],
-        调色板: fireworkPalettes[数学.地板(数学.随机() * fireworkPalettes.长度)]
+        duration,
+        trail: [],
+        palette: fireworkPalettes[Math.floor(Math.random() * fireworkPalettes.length)]
       });
     }
 
-    功能 爆炸(x, y, 调色板) {
-      Consttype = 数学.随机();
-      Constcount = isLowPower ? (类型 > 0.72 ? 62 : 46) : (类型 > 0.72 ? 96 : 70);
-      ConstbaseSpeed = 数学.min(宽度, 高度) * (0.0065 + 数学.随机() * 0.0035);
-      闪光.推({ x, y, 半径: 数学.min(宽度, 高度) * 0.07, 阿尔法: 0.24 });
+    function explode(x, y, palette) {
+      const type = Math.random();
+      const count = isLowPower ? (type > 0.72 ? 62 : 46) : (type > 0.72 ? 96 : 70);
+      const baseSpeed = Math.min(width, height) * (0.0065 + Math.random() * 0.0035);
+      flashes.push({ x, y, radius: Math.min(width, height) * 0.07, alpha: 0.24 });
 
-      为 (让 我 = 0; 我 < count; 我++) {
-        康斯坦格尔 = 数学.PI * 2 * (我 / count) + (数学.随机() - 0.5) * 0.08;
-        Constring = 类型 > 0.45 ? 0.62 + 数学.随机() * 0.38 : 数学.随机();
-        Constspeed = baseSpeed * ring * (0.82 + 数学.随机() * 0.32);
-        Const颜色 = 调色板[数学.地板(数学.随机() * 调色板.长度)];
-        Const生活 = 58 + 数学.随机() * 48;
-        粒子.推({
+      for (let i = 0; i < count; i++) {
+        const angle = Math.PI * 2 * (i / count) + (Math.random() - 0.5) * 0.08;
+        const ring = type > 0.45 ? 0.62 + Math.random() * 0.38 : Math.random();
+        const speed = baseSpeed * ring * (0.82 + Math.random() * 0.32);
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const life = 58 + Math.random() * 48;
+        particles.push({
           x,
           y,
-          VX: 数学.这样(角) * 速度,
-          没有: 数学.罪恶(角) * 速度,
-          阿尔法: 1,
-          颜色,
-          尺寸: 1.1 + 数学.随机() * 1.8,
-          生活,
-          没有: 生活,
-          重力: 0.035 + 数学.随机() * 0.025,
-          拖曳: 0.982 + 数学.随机() * 0.008,
-          的: 数学.随机() * 数学.PI * 2,
-          追踪: []
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color,
+          size: 1.1 + Math.random() * 1.8,
+          life,
+          maxLife: life,
+          gravity: 0.035 + Math.random() * 0.025,
+          drag: 0.982 + Math.random() * 0.008,
+          flicker: Math.random() * Math.PI * 2,
+          trail: []
         });
       }
 
-      如果 (类型 > 0.72) {
-        ConstemberCount = isLowPower ? 14 : 22;
-        为 (让 我 = 0; 我 < emberCount; 我++) {
-          康斯坦格尔 = 数学.随机() * 数学.PI * 2;
-          Constspeed = baseSpeed * (0.18 + 数学.随机() * 0.32);
-          Const生活 = 85 + 数学.随机() * 55;
-          粒子.推({
+      if (type > 0.72) {
+        const emberCount = isLowPower ? 14 : 22;
+        for (let i = 0; i < emberCount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = baseSpeed * (0.18 + Math.random() * 0.32);
+          const life = 85 + Math.random() * 55;
+          particles.push({
             x,
             y,
-            VX: 数学.这样(角) * 速度,
-            没有: 数学.罪恶(角) * 速度,
-            阿尔法: 0.72,
-            颜色: '#fff9d6',
-            尺寸: 0.7 + 数学.随机(),
-            生活,
-            没有: 生活,
-            重力: 0.026,
-            拖曳: 0.988,
-            的: 数学.随机() * 数学.PI * 2,
-            追踪: []
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 0.72,
+            color: '#fff9d6',
+            size: 0.7 + Math.random(),
+            life,
+            maxLife: life,
+            gravity: 0.026,
+            drag: 0.988,
+            flicker: Math.random() * Math.PI * 2,
+            trail: []
           });
         }
       }
     }
 
-    功能 drawRockets() {
-      CTX.保存();
-      CTX.globalCompositeOperation = '打火机';
+    function drawRockets() {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
 
-      火箭.foreach(r => {
-        r.progress += 1 / r.时长;
-        时间 = 数学.min(r.progress, 1);
-        Constease = 1 - 数学.pow(1 - p, 2.2);
-        r.x = r.startX + (r.endx - r.startX) * 缓解;
-        r.y = 高度 + 12 - (高度 + 12 - r.恩迪) * 缓解;
-        r.追踪.推({ x: r.x, y: r.y });
-        如果 (r.追踪.长度 > 6) r.追踪.转变();
+      rockets.forEach(r => {
+        r.progress += 1 / r.duration;
+        const p = Math.min(r.progress, 1);
+        const ease = 1 - Math.pow(1 - p, 2.2);
+        r.x = r.startX + (r.endX - r.startX) * ease;
+        r.y = height + 12 - (height + 12 - r.endY) * ease;
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 6) r.trail.shift();
 
-        为 (让 我 = 0; 我 < r.追踪.长度; 我++) {
-          Constpoint = r.追踪[我];
-          Const阿尔法 = 我 / r.追踪.长度 * 0.65;
-          CTX.globalAlpha = 阿尔法;
-          CTX.fillStyle = 我 > r.追踪.长度 - 2 ? '#fff7d6' : '#ffb36b';
-          CTX.beginPath();
-          CTX.arc(point.x, point.y, 0.7 + 我 * 0.08, 0, 数学.PI * 2);
-          CTX.填满();
+        for (let i = 0; i < r.trail.length; i++) {
+          const point = r.trail[i];
+          const alpha = i / r.trail.length * 0.65;
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = i > r.trail.length - 2 ? '#fff7d6' : '#ffb36b';
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, 0.7 + i * 0.08, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        CTX.globalAlpha = 1;
-        CTX.shadowColor = '#ffd166';
-        CTX.shadowBlur = isLowPower ? 6 : 10;
-        CTX.fillStyle = '#fffbe8';
-        CTX.beginPath();
-        CTX.arc(r.x, r.y, 2.1, 0, 数学.PI * 2);
-        CTX.填满();
-        CTX.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+        ctx.shadowColor = '#ffd166';
+        ctx.shadowBlur = isLowPower ? 6 : 10;
+        ctx.fillStyle = '#fffbe8';
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
       });
 
-      Constarrived = 火箭.筛选(r => r.progress >= 1);
-      到达.foreach(r => 爆炸(r.endx, r.恩迪, r.调色板));
-      火箭 = 火箭.筛选(r => r.progress < 1);
-      CTX.还原();
+      const arrived = rockets.filter(r => r.progress >= 1);
+      arrived.forEach(r => explode(r.endX, r.endY, r.palette));
+      rockets = rockets.filter(r => r.progress < 1);
+      ctx.restore();
     }
 
-    功能 drawParticle(时间) {
-      CTX.保存();
-      CTX.globalCompositeOperation = '打火机';
+    function drawParticles(time) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
 
-      粒子.foreach(p => {
-        如果 (!isLowPower) {
-          p.追踪.推({ x: p.x, y: p.y });
-          如果 (p.追踪.长度 > 5) p.追踪.转变();
+      particles.forEach(p => {
+        if (!isLowPower) {
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 5) p.trail.shift();
         }
 
-        p.x += p.VX;
-        p.y += p.没有;
-        p.没有 += p.重力;
-        p.VX *= p.拖曳;
-        p.没有 *= p.拖曳;
-        p.生活 -= 1;
-        p.的 += 0.22;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= p.drag;
+        p.vy *= p.drag;
+        p.life -= 1;
+        p.flicker += 0.22;
 
-        现在我们有了 = 数学.没有(p.生活 / p.没有, 0);
-        的火花 = p.生活 < p.没有 * 0.35 ? 0.45 + 数学.防抱死制动系统(数学.罪恶(p.的)) * 0.55 : 1;
-        p.阿尔法 = 没有任何的 * 闪耀;
+        const lifeRatio = Math.max(p.life / p.maxLife, 0);
+        const sparkle = p.life < p.maxLife * 0.35 ? 0.45 + Math.abs(Math.sin(p.flicker)) * 0.55 : 1;
+        p.alpha = lifeRatio * sparkle;
 
-        如果 (p.追踪.长度 > 1) {
-          CTX.globalAlpha = p.阿尔法 * 0.22;
-          CTX.strokeStyle = p.颜色;
-          CTX.lineWidth = 数学.没有(0.4, p.尺寸 * 0.55);
-          CTX.beginPath();
-          CTX.moveTo(p.追踪[0].x, p.追踪[0].y);
-          CTX.lineTo(p.x, p.y);
-          CTX.中风();
+        if (p.trail.length > 1) {
+          ctx.globalAlpha = p.alpha * 0.22;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = Math.max(0.4, p.size * 0.55);
+          ctx.beginPath();
+          ctx.moveTo(p.trail[0].x, p.trail[0].y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
         }
 
-        CTX.globalAlpha = 数学.没有(p.阿尔法, 0);
-        如果 (!isLowPower) {
-          CTX.shadowColor = p.颜色;
-          CTX.shadowBlur = p.尺寸 * 3;
+        ctx.globalAlpha = Math.max(p.alpha, 0);
+        if (!isLowPower) {
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = p.size * 3;
         }
-        CTX.fillStyle = p.颜色;
-        CTX.beginPath();
-        CTX.arc(p.x, p.y, p.尺寸 * (0.55 + 没有任何的 * 0.45), 0, 数学.PI * 2);
-        CTX.填满();
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * (0.55 + lifeRatio * 0.45), 0, Math.PI * 2);
+        ctx.fill();
       });
 
-      如果 (粒子.长度 > maxParticle) {
-        粒子.拼接(0, 粒子.长度 - maxParticle);
+      if (particles.length > maxParticles) {
+        particles.splice(0, particles.length - maxParticles);
       }
-      粒子 = 粒子.筛选(p => p.生活 > 0);
-      CTX.shadowBlur = 0;
+      particles = particles.filter(p => p.life > 0);
+      ctx.shadowBlur = 0;
 
-      闪光.foreach(f => {
-        f.阿尔法 *= 0.86;
-        Constgradient = CTX.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.半径);
-        它们的梯度.addColorStop(0, `rgba(255,255,245,${f.阿尔法})`);
-        它们的梯度.addColorStop(0.35, `rgba(255,210,170,${f.阿尔法 * 0.35})`);
-        它们的梯度.addColorStop(1, 'rgba(255,210,170,0)');
-        CTX.globalAlpha = 1;
-        CTX.fillStyle = 它们的梯度;
-        CTX.fillRect(f.x - f.半径, f.y - f.半径, f.半径 * 2, f.半径 * 2);
+      flashes.forEach(f => {
+        f.alpha *= 0.86;
+        const gradient = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+        gradient.addColorStop(0, `rgba(255,255,245,${f.alpha})`);
+        gradient.addColorStop(0.35, `rgba(255,210,170,${f.alpha * 0.35})`);
+        gradient.addColorStop(1, 'rgba(255,210,170,0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = gradient;
+        ctx.fillRect(f.x - f.radius, f.y - f.radius, f.radius * 2, f.radius * 2);
       });
-      闪光 = 闪光.筛选(f => f.阿尔法 > 0.01);
-      CTX.还原();
+      flashes = flashes.filter(f => f.alpha > 0.01);
+      ctx.restore();
     }
 
-    功能 完成() {
-      阶段 = '最终';
-      finalPanel.classList.添加('显示');
+    function finish() {
+      phase = 'final';
+      finalPanel.classList.add('show');
       statusText.textContent = '2027 已登场';
 
-      nextAutoLaunch = 性能.现在() + 450;
-      ConstburstCount = isLowPower ? 4 : 6;
-      为 (让 我 = 0; 我 < burstCount; 我++) {
-        时间结束(() => launchRocket(), 我 * 520);
+      nextAutoLaunch = performance.now() + 450;
+      const burstCount = isLowPower ? 4 : 6;
+      for (let i = 0; i < burstCount; i++) {
+        setTimeout(() => launchRocket(), i * 520);
       }
     }
 
-    功能 更新计数() {
-      康斯特迪夫 = 目标时间 = 时间.现在();
+    function updateCountdown() {
+      const diff = targetTime - Date.now();
 
-      如果 (diff <= 0) {
-        倒计时编号 = 0;
-        完成();
-        返回;
+      if (diff <= 0) {
+        countdownNumber = 0;
+        finish();
+        return;
       }
 
-      Const显示 = 数学.ceil(diff / 1000);
-      倒计时编号 = 显示;
-      statusText.textContent = `演示倒计时 ${线(显示).padStart(2, '0')}秒`;
+      const display = Math.ceil(diff / 1000);
+      countdownNumber = display;
+      statusText.textContent = `演示倒计时 ${String(display).padStart(2, '0')} 秒`;
     }
 
-    功能 使有生气(时间) {
-      如果 (!lastFrame) lastFrame = 时间;
-      ConstframeGap = 时间 - lastFrame;
-      ConsttargetGap = isLowPower ? 33.3 : 16.7;
+    function animate(time) {
+      if (!lastFrame) lastFrame = time;
+      const frameGap = time - lastFrame;
+      const targetGap = isLowPower ? 33.3 : 16.7;
 
-      如果 (frameGap >= targetGap) {
-        drawRain(时间);
+      if (frameGap >= targetGap) {
+        drawRain(time);
 
-        如果 (阶段 === 如果) {
-          如果 (时间 - lastCountdownDraw > 60) {
-            更新计数();
-            drawHeartNumber(倒计时编号, 时间);
-            lastCountdownDraw = 时间;
+        if (phase === 'countdown') {
+          if (time - lastCountdownDraw > 60) {
+            updateCountdown();
+            drawHeartNumber(countdownNumber, time);
+            lastCountdownDraw = time;
           }
         }
 
         drawRockets();
-        drawParticle(时间);
+        drawParticles(time);
 
-        如果 (阶段 === '最终' && 时间 > nextAutoLaunch) {
+        if (phase === 'final' && time > nextAutoLaunch) {
           launchRocket();
-          nextAutoLaunch = 时间 + (isLowPower ? 1100 : 780) + 数学.随机() * 900;
+          nextAutoLaunch = time + (isLowPower ? 1100 : 780) + Math.random() * 900;
         }
 
-        lastFrame = 时间;
+        lastFrame = time;
       }
 
-      animationId = requestAnimationFrame(使有生气);
+      animationId = requestAnimationFrame(animate);
     }
 
-    功能 重播() {
-      目标时间 = 日期.现在() + 10 * 1000;
-      finalPanel.classList.移除('显示');
-      阶段 = '倒计时';
-      粒子 = [];
-      火箭 = [];
-      闪光 = [];
+    function replay() {
+      targetTime = Date.now() + 10 * 1000;
+      finalPanel.classList.remove('show');
+      phase = 'countdown';
+      particles = [];
+      rockets = [];
+      flashes = [];
       nextAutoLaunch = 0;
       statusText.textContent = '演示倒计时 10 秒';
-      更新计数();
+      updateCountdown();
     }
 
-    replayBtn.addEventListener('单击', 重播);
-    fireBtn.addEventListener('单击', () => {
+    replayBtn.addEventListener('click', replay);
+    fireBtn.addEventListener('click', () => {
       launchRocket();
-      如果 (!isLowPower) 时间结束(() => launchRocket(), 320);
+      if (!isLowPower) setTimeout(() => launchRocket(), 320);
     });
 
-    更新计数();
-    animationId = requestAnimationFrame(使有生气);
+    updateCountdown();
+    animationId = requestAnimationFrame(animate);
 
     setInterval(() => {
-      如果 (阶段 === '倒计时') 更新计数();
+      if (phase === 'countdown') updateCountdown();
     }, 1000);
-  </剧本>
-</身体>
-</超文本标记语言>
-
+  </script>
+</body>
+</html>
