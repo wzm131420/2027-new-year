@@ -1,0 +1,656 @@
+<！doctype html>
+<超文本标记语言 朗="zh-CN">
+<头>
+  <元 字符集="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>2027 爱心跨年倒计时</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #05020a;
+      color: #fff;
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 54, 145, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(116, 43, 255, 0.12), transparent 42%),
+        #05020a;
+    }
+
+    .hud {
+      position: fixed;
+      z-index: 3;
+      top: 22px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .hud span {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid rgba(255, 125, 190, 0.32);
+      border-radius: 999px;
+      background: rgba(255, 45, 139, 0.08);
+      color: #ffd1e6;
+      font-size: 12px;
+      letter-spacing: 2px;
+      backdrop-filter: blur(8px);
+    }
+
+    .final {
+      position: fixed;
+      z-index: 4;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 24px;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.86);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.2), visibility 0.7s;
+      background: radial-gradient(circle at center, rgba(35, 5, 25, 0.42), rgba(5, 2, 10, 0.78));
+    }
+
+    .final.show {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    .year-line {
+      font-size: clamp(28px, 8vw, 54px);
+      line-height: 1.25;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #fff5fa, #ff9ecb 45%, #ff4fa3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 79, 163, 0.45));
+    }
+
+    .wish-line {
+      margin-top: 24px;
+      max-width: 620px;
+      color: #ffe8f3;
+      font-size: clamp(18px, 5.2vw, 30px);
+      line-height: 1.85;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-shadow: 0 0 18px rgba(255, 100, 178, 0.55);
+    }
+
+    .wish-line strong {
+      color: #fff0a8;
+      text-shadow: 0 0 18px rgba(255, 213, 91, 0.7);
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      border: 0;
+      outline: 0;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .primary {
+      color: #35081d;
+      background: linear-gradient(135deg, #ffe3f0, #ff65aa);
+      box-shadow: 0 10px 30px rgba(255, 79, 163, 0.35);
+    }
+
+    .secondary {
+      color: #ffd8e9;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 143, 197, 0.35);
+    }
+
+    .tip {
+      position: fixed;
+      z-index: 3;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      text-align: center;
+      color: rgba(255, 218, 235, 0.45);
+      font-size: 11px;
+      letter-spacing: 1px;
+      pointer-events: none;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(255, 174, 211, 0.55);
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: #ffeaf5;
+      background: rgba(38, 8, 29, 0.72);
+      box-shadow: 0 0 18px rgba(255, 79, 163, 0.22);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .music-btn:active {
+      transform: scale(0.96);
+    }
+
+    .music-icon {
+      color: #ff9ccb;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .music-btn.playing .music-icon {
+      animation: musicPulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+
+    @media (max-height: 680px) {
+      .hud { top: 14px; }
+      .final { padding: 20px 18px; }
+      .wish-line { margin-top: 16px; line-height: 1.65; }
+      .actions { margin-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div class="hud">
+    <span id="statusText">2027 爱心倒计时</span>
+  </div>
+
+  <section class="final" id="finalPanel" aria-live="polite">
+    <div class="year-line">2026 落幕<br />2027 登场</div>
+    <p class="wish-line">
+      愿我们新的一年好运+<br />
+      <strong>恭喜发财</strong>　<strong>万事如意</strong><br />
+      烦恼清零
+    </p>
+    <div class="actions">
+      <button class="primary" id="replayBtn" type="button">重新播放</button>
+      <button class="secondary" id="fireBtn" type="button">再放一次烟花</button>
+    </div>
+  </section>
+
+  <button class="music-btn" id="musicBtn" type="button" aria-label="开启背景音乐">
+    <span class="music-icon">♪</span>
+    <span id="musicText">开启音乐</span>
+  </button>
+
+  <div class="tip">微信浏览器可直接打开 · 10 秒演示倒计时</div>
+
+  <audio id="bgMusic" preload="auto" loop playsinline>
+    <source id="musicSource" src="TakeMeHand.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const statusText = document.getElementById('statusText');
+    const finalPanel = document.getElementById('finalPanel');
+    const replayBtn = document.getElementById('replayBtn');
+    const fireBtn = document.getElementById('fireBtn');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicText = document.getElementById('musicText');
+    const bgMusic = document.getElementById('bgMusic');
+
+    bgMusic.playbackRate = 0.8;
+    bgMusic.defaultPlaybackRate = 0.8;
+    bgMusic.volume = 0.65;
+
+    let musicPlaying = false;
+
+    async function toggleMusic() {
+      if (musicPlaying) {
+        bgMusic.pause();
+        musicPlaying = false;
+        musicBtn.classList.remove('playing');
+        musicText.textContent = '开启音乐';
+        return;
+      }
+
+      try {
+        await bgMusic.play();
+        musicPlaying = true;
+        musicBtn.classList.add('playing');
+        musicText.textContent = '音乐播放中';
+      } catch (error) {
+        musicText.textContent = '请更换音频链接';
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+
+    bgMusic.addEventListener('ended', () => {
+      musicPlaying = false;
+      musicBtn.classList.remove('playing');
+      musicText.textContent = '重新播放';
+    });
+
+    const targetTime = Date.now() + 10 * 1000;
+    const characters = 'LOVE20270101愿好运恭喜发财万事如意烦恼清零';
+    const fontSize = 16;
+    const isLowPower = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    const maxDpr = isLowPower ? 1.25 : 1.6;
+    const maxParticles = isLowPower ? 420 : 760;
+
+    let width = 0;
+    let height = 0;
+    let columns = 0;
+    let drops = [];
+    let particles = [];
+    let rockets = [];
+    let flashes = [];
+    let nextAutoLaunch = 0;
+    let animationId = null;
+    let lastFrame = 0;
+    let phase = 'countdown';
+    let countdownNumber = 0;
+    let lastShownSecond = -1;
+    let lastCountdownDraw = 0;
+    let lastRainDraw = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      columns = Math.ceil(width / fontSize);
+      drops = Array.from({ length: columns }, () => Math.random() * -height / fontSize);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    function heartPoint(t, scale) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return { x: x * scale, y: y * scale };
+    }
+
+    function getHeartScale() {
+      return Math.min(width, height * 0.72) / 42;
+    }
+
+    function drawRain(time) {
+      if (time - lastRainDraw < 66) return;
+      lastRainDraw = time;
+
+      ctx.fillStyle = 'rgba(5, 2, 10, 0.16)';
+      ctx.fillRect(0, 0, width, height);
+      ctx.font = `${fontSize}px monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (let i = 0; i < drops.length; i++) {
+        const x = i * fontSize + fontSize / 2;
+        const y = drops[i] * fontSize;
+        const char = characters[Math.floor(Math.random() * characters.length)];
+        const bright = Math.random() > 0.965;
+
+        ctx.fillStyle = bright ? '#fff0f8' : `rgba(255, ${125 + Math.floor(Math.random() * 45)}, ${185 + Math.floor(Math.random() * 35)}, ${0.28 + Math.random() * 0.32})`;
+        ctx.fillText(char, x, y);
+
+        if (y > height && Math.random() > 0.975) {
+          drops[i] = Math.random() * -20;
+        }
+        drops[i] += 0.55 + Math.random() * 0.75;
+      }
+    }
+
+    function drawHeartNumber(number, time) {
+      const cx = width / 2;
+      const cy = height * 0.47;
+      const scale = getHeartScale();
+      const pulse = 1 + Math.sin(time / 220) * 0.025;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      const points = [];
+      const step = isLowPower ? 0.085 : 0.065;
+      for (let t = 0; t < Math.PI * 2; t += step) {
+        const p = heartPoint(t, scale * pulse);
+        points.push({ x: cx + p.x, y: cy + p.y });
+      }
+
+      ctx.font = '13px monospace';
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        const twinkle = 0.55 + Math.sin(time / 180 + i) * 0.28;
+        ctx.fillStyle = `rgba(255, 82, 164, ${twinkle})`;
+        ctx.fillText(characters[i % characters.length], p.x, p.y);
+      }
+
+      ctx.shadowColor = '#ff4fa3';
+      ctx.shadowBlur = isLowPower ? 10 : 18;
+      ctx.textAlign = 'center';
+      CTX.textBaseline = 'middle';
+      CTX.font = `900 ${数学.min(宽度 * 0.34, 190)}px Arial, sans-serif`;
+      CTX.fillStyle = '#fff8fc';
+      CTX.fillText(线(number), cx, cy + 8);
+
+      CTX.shadowBlur = 0;
+      CTX.font = '700 15px "PingFang SC", sans-serif';
+      CTX.fillStyle = 'rgba(255, 218, 235, 0.86)';
+      CTX.fillText('距离 2027 还有', cx, cy + 数学.min(宽度, 高度) * 0.22);
+      CTX.还原();
+    }
+
+    Const fireworkPalettes = [
+      ['#fff7c2', '#ffd166', '#ff7a59'],
+      ['#ffe3f1', '#ff6fae', '#ff3d8b'],
+      ['#e8fbff', '#7dd3fc', '#6366f1'],
+      ['#f3e8ff', '#c084fc', '#f0abfc'],
+      ['#eaffd0', '#86efac', '#fde047']
+    ];
+
+    功能 launchRocket(targetX, targetY) {
+      Const startX = targetX ?? 宽度 * (0.12 + 数学.随机() * 0.76);
+      Const endx = targetX ?? startX + (数学.随机() - 0.5) * 宽度 * 0.16;
+      Const 恩迪 = targetY ?? 高度 * (0.12 + 数学.随机() * 0.28);
+      Const distance = 高度 - 恩迪;
+      Const duration = 52 + 数学.随机() * 18;
+      火箭.推({
+        x: startX,
+        y: 高度 + 12,
+        startX,
+        endx,
+        恩迪,
+        progress: 0,
+        时长,
+        追踪: [],
+        调色板: fireworkPalettes[数学.地板(数学.随机() * fireworkPalettes.长度)]
+      });
+    }
+
+    功能 爆炸(x, y, 调色板) {
+      Consttype = 数学.随机();
+      Constcount = isLowPower ? (类型 > 0.72 ? 62 : 46) : (类型 > 0.72 ? 96 : 70);
+      ConstbaseSpeed = 数学.min(宽度, 高度) * (0.0065 + 数学.随机() * 0.0035);
+      闪光.推({ x, y, 半径: 数学.min(宽度, 高度) * 0.07, 阿尔法: 0.24 });
+
+      为 (让 我 = 0; 我 < count; 我++) {
+        康斯坦格尔 = 数学.PI * 2 * (我 / count) + (数学.随机() - 0.5) * 0.08;
+        Constring = 类型 > 0.45 ? 0.62 + 数学.随机() * 0.38 : 数学.随机();
+        Constspeed = baseSpeed * ring * (0.82 + 数学.随机() * 0.32);
+        Const颜色 = 调色板[数学.地板(数学.随机() * 调色板.长度)];
+        Const生活 = 58 + 数学.随机() * 48;
+        粒子.推({
+          x,
+          y,
+          VX: 数学.这样(角) * 速度,
+          没有: 数学.罪恶(角) * 速度,
+          阿尔法: 1,
+          颜色,
+          尺寸: 1.1 + 数学.随机() * 1.8,
+          生活,
+          没有: 生活,
+          重力: 0.035 + 数学.随机() * 0.025,
+          拖曳: 0.982 + 数学.随机() * 0.008,
+          的: 数学.随机() * 数学.PI * 2,
+          追踪: []
+        });
+      }
+
+      如果 (类型 > 0.72) {
+        ConstemberCount = isLowPower ? 14 : 22;
+        为 (让 我 = 0; 我 < emberCount; 我++) {
+          康斯坦格尔 = 数学.随机() * 数学.PI * 2;
+          Constspeed = baseSpeed * (0.18 + 数学.随机() * 0.32);
+          Const生活 = 85 + 数学.随机() * 55;
+          粒子.推({
+            x,
+            y,
+            VX: 数学.这样(角) * 速度,
+            没有: 数学.罪恶(角) * 速度,
+            阿尔法: 0.72,
+            颜色: '#fff9d6',
+            尺寸: 0.7 + 数学.随机(),
+            生活,
+            没有: 生活,
+            重力: 0.026,
+            拖曳: 0.988,
+            的: 数学.随机() * 数学.PI * 2,
+            追踪: []
+          });
+        }
+      }
+    }
+
+    功能 drawRockets() {
+      CTX.保存();
+      CTX.globalCompositeOperation = '打火机';
+
+      火箭.foreach(r => {
+        r.progress += 1 / r.时长;
+        时间 = 数学.min(r.progress, 1);
+        Constease = 1 - 数学.pow(1 - p, 2.2);
+        r.x = r.startX + (r.endx - r.startX) * 缓解;
+        r.y = 高度 + 12 - (高度 + 12 - r.恩迪) * 缓解;
+        r.追踪.推({ x: r.x, y: r.y });
+        如果 (r.追踪.长度 > 6) r.追踪.转变();
+
+        为 (让 我 = 0; 我 < r.追踪.长度; 我++) {
+          Constpoint = r.追踪[我];
+          Const阿尔法 = 我 / r.追踪.长度 * 0.65;
+          CTX.globalAlpha = 阿尔法;
+          CTX.fillStyle = 我 > r.追踪.长度 - 2 ? '#fff7d6' : '#ffb36b';
+          CTX.beginPath();
+          CTX.arc(point.x, point.y, 0.7 + 我 * 0.08, 0, 数学.PI * 2);
+          CTX.填满();
+        }
+
+        CTX.globalAlpha = 1;
+        CTX.shadowColor = '#ffd166';
+        CTX.shadowBlur = isLowPower ? 6 : 10;
+        CTX.fillStyle = '#fffbe8';
+        CTX.beginPath();
+        CTX.arc(r.x, r.y, 2.1, 0, 数学.PI * 2);
+        CTX.填满();
+        CTX.shadowBlur = 0;
+      });
+
+      Constarrived = 火箭.筛选(r => r.progress >= 1);
+      到达.foreach(r => 爆炸(r.endx, r.恩迪, r.调色板));
+      火箭 = 火箭.筛选(r => r.progress < 1);
+      CTX.还原();
+    }
+
+    功能 drawParticle(时间) {
+      CTX.保存();
+      CTX.globalCompositeOperation = '打火机';
+
+      粒子.foreach(p => {
+        如果 (!isLowPower) {
+          p.追踪.推({ x: p.x, y: p.y });
+          如果 (p.追踪.长度 > 5) p.追踪.转变();
+        }
+
+        p.x += p.VX;
+        p.y += p.没有;
+        p.没有 += p.重力;
+        p.VX *= p.拖曳;
+        p.没有 *= p.拖曳;
+        p.生活 -= 1;
+        p.的 += 0.22;
+
+        现在我们有了 = 数学.没有(p.生活 / p.没有, 0);
+        的火花 = p.生活 < p.没有 * 0.35 ? 0.45 + 数学.防抱死制动系统(数学.罪恶(p.的)) * 0.55 : 1;
+        p.阿尔法 = 没有任何的 * 闪耀;
+
+        如果 (p.追踪.长度 > 1) {
+          CTX.globalAlpha = p.阿尔法 * 0.22;
+          CTX.strokeStyle = p.颜色;
+          CTX.lineWidth = 数学.没有(0.4, p.尺寸 * 0.55);
+          CTX.beginPath();
+          CTX.moveTo(p.追踪[0].x, p.追踪[0].y);
+          CTX.lineTo(p.x, p.y);
+          CTX.中风();
+        }
+
+        CTX.globalAlpha = 数学.没有(p.阿尔法, 0);
+        如果 (!isLowPower) {
+          CTX.shadowColor = p.颜色;
+          CTX.shadowBlur = p.尺寸 * 3;
+        }
+        CTX.fillStyle = p.颜色;
+        CTX.beginPath();
+        CTX.arc(p.x, p.y, p.尺寸 * (0.55 + 没有任何的 * 0.45), 0, 数学.PI * 2);
+        CTX.填满();
+      });
+
+      如果 (粒子.长度 > maxParticle) {
+        粒子.拼接(0, 粒子.长度 - maxParticle);
+      }
+      粒子 = 粒子.筛选(p => p.生活 > 0);
+      CTX.shadowBlur = 0;
+
+      闪光.foreach(f => {
+        f.阿尔法 *= 0.86;
+        Constgradient = CTX.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.半径);
+        它们的梯度.addColorStop(0, `rgba(255,255,245,${f.阿尔法})`);
+        它们的梯度.addColorStop(0.35, `rgba(255,210,170,${f.阿尔法 * 0.35})`);
+        它们的梯度.addColorStop(1, 'rgba(255,210,170,0)');
+        CTX.globalAlpha = 1;
+        CTX.fillStyle = 它们的梯度;
+        CTX.fillRect(f.x - f.半径, f.y - f.半径, f.半径 * 2, f.半径 * 2);
+      });
+      闪光 = 闪光.筛选(f => f.阿尔法 > 0.01);
+      CTX.还原();
+    }
+
+    功能 完成() {
+      阶段 = '最终';
+      finalPanel.classList.添加('显示');
+      statusText.textContent = '2027 已登场';
+
+      nextAutoLaunch = 性能.现在() + 450;
+      ConstburstCount = isLowPower ? 4 : 6;
+      为 (让 我 = 0; 我 < burstCount; 我++) {
+        时间结束(() => launchRocket(), 我 * 520);
+      }
+    }
+
+    功能 更新计数() {
+      康斯特迪夫 = 目标时间 = 时间.现在();
+
+      如果 (diff <= 0) {
+        倒计时编号 = 0;
+        完成();
+        返回;
+      }
+
+      Const显示 = 数学.ceil(diff / 1000);
+      倒计时编号 = 显示;
+      statusText.textContent = `演示倒计时 ${线(显示).padStart(2, '0')}秒`;
+    }
+
+    功能 使有生气(时间) {
+      如果 (!lastFrame) lastFrame = 时间;
+      ConstframeGap = 时间 - lastFrame;
+      ConsttargetGap = isLowPower ? 33.3 : 16.7;
+
+      如果 (frameGap >= targetGap) {
+        drawRain(时间);
+
+        如果 (阶段 === 如果) {
+          如果 (时间 - lastCountdownDraw > 60) {
+            更新计数();
+            drawHeartNumber(倒计时编号, 时间);
+            lastCountdownDraw = 时间;
+          }
+        }
+
+        drawRockets();
+        drawParticle(时间);
+
+        如果 (阶段 === '最终' && 时间 > nextAutoLaunch) {
+          launchRocket();
+          nextAutoLaunch = 时间 + (isLowPower ? 1100 : 780) + 数学.随机() * 900;
+        }
+
+        lastFrame = 时间;
+      }
+
+      animationId = requestAnimationFrame(使有生气);
+    }
+
+    功能 重播() {
+      目标时间 = 日期.现在() + 10 * 1000;
+      finalPanel.classList.移除('显示');
+      阶段 = '倒计时';
+      粒子 = [];
+      火箭 = [];
+      闪光 = [];
+      nextAutoLaunch = 0;
+      statusText.textContent = '演示倒计时 10 秒';
+      更新计数();
+    }
+
+    replayBtn.addEventListener('单击', 重播);
+    fireBtn.addEventListener('单击', () => {
+      launchRocket();
+      如果 (!isLowPower) 时间结束(() => launchRocket(), 320);
+    });
+
+    更新计数();
+    animationId = requestAnimationFrame(使有生气);
+
+    setInterval(() => {
+      如果 (阶段 === '倒计时') 更新计数();
+    }, 1000);
+  </剧本>
+</身体>
+</超文本标记语言>
+
